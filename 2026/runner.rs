@@ -4,9 +4,13 @@ mod day1;
 #[path = "day2/solution.rs"]
 mod day2;
 
+#[path = "day3/solution.rs"]
+mod day3;
+
 use std::fs;
 use day1::SolutionDay1;
 use day2::SolutionDay2;
+use day3::SolutionDay3;
 
 fn main() {
     let solution_day1 = SolutionDay1::new(&fs::read_to_string("day1/input")
@@ -17,4 +21,8 @@ fn main() {
     .expect("failed to read day2/input"));
     println!("Day 2, part 1: {}", solution_day2.solve1());
     println!("Day 2, part 2: {}", solution_day2.solve2());
+    let solution_day3 = SolutionDay3::new(&fs::read_to_string("day3/input")
+    .expect("failed to read day3/input"));
+    println!("Day 3, part 1: {}", solution_day3.solve1());
+    println!("Day 3, part 2: {}", solution_day3.solve2());
 }
